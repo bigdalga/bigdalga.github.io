@@ -1,1 +1,0 @@
-import{a,b,c,d,e,f,g,h,i,j,k,l}from"./chunk-FEWDJKYN.js";import"./chunk-YU2ERODU.js";export{j as LONGEST_VIDEO,b as MAX_FILE,h as MAX_VOICE,a as PHOTO_SIDE,i as Recorder,k as Told,f as isMoving,e as kindOf,c as prepareJpeg,l as shrinkVideo,d as sizeOf,g as typed};

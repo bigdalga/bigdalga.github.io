@@ -1,22 +1,23 @@
 // The offline shell, and the notifications. Only files of the app itself are kept here: answers of the
 // server never pass through this cache.
-const VERSION = 'a5af8e159af9', SHELL = 'duvia-shell-' + VERSION, ART = 'duvia-art'
-const FILES = [...["parts/chunk-6NJXB3ZB.js","parts/chunk-FEWDJKYN.js","parts/chunk-YU2ERODU.js","parts/media-25SRHSSH.js","parts/stickerart-MB7KH25O.js"], './', 'app.css?v=' + VERSION, 'app.js?v=' + VERSION, 'manifest.webmanifest']
+const VERSION = '3da9802811a8', SHELL = 'duvia-shell-' + VERSION, ART = 'duvia-art'
+const FILES = [...["parts/chunk-2X3PVY2M.js","parts/chunk-CMAFQNO4.js","parts/chunk-WLCKJHKS.js","parts/media-NVDYNXOF.js","parts/stickerart-7JWLZB53.js"], './', 'app.css?v=' + VERSION, 'app.js?v=' + VERSION, 'manifest.webmanifest']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('duvia-shell-') && k !== SHELL).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
 const scope = new URL(self.registration.scope)
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url)
   if (e.request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return
-  // The page itself: the newest when there is a connection, so that a new version reaches everybody.
-  if (e.request.mode === 'navigate') return e.respondWith(fetch(e.request).catch(() => caches.match('./', { cacheName: SHELL })))
   const path = url.pathname.slice(scope.pathname.length)
+  // Before the page itself: the 3D games and the map are pages too, in a frame, and must also open without a connection.
   if (/^(character|games|pages|stickers|icons|play|map)\//.test(path)) return e.respondWith(caches.open(ART).then(async (c) => {
     const kept = await c.match(e.request)
     const fresh = fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r })
     if (kept) { fresh.catch(() => undefined); return kept }
     return fresh
   }))
+  // The page itself: the newest when there is a connection, so that a new version reaches everybody.
+  if (e.request.mode === 'navigate') return e.respondWith(fetch(e.request).catch(() => caches.match('./', { cacheName: SHELL })))
   e.respondWith(caches.match(e.request, { cacheName: SHELL }).then((r) => r || fetch(e.request)))
 })
 // ---------- Notifications ----------
