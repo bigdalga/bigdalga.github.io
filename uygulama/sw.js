@@ -1,0 +1,46 @@
+// The offline shell, and the notifications. Only files of the app itself are kept here: answers of the
+// server never pass through this cache.
+const VERSION = 'a5af8e159af9', SHELL = 'duvia-shell-' + VERSION, ART = 'duvia-art'
+const FILES = [...["parts/chunk-6NJXB3ZB.js","parts/chunk-FEWDJKYN.js","parts/chunk-YU2ERODU.js","parts/media-25SRHSSH.js","parts/stickerart-MB7KH25O.js"], './', 'app.css?v=' + VERSION, 'app.js?v=' + VERSION, 'manifest.webmanifest']
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())) })
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('duvia-shell-') && k !== SHELL).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
+const scope = new URL(self.registration.scope)
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url)
+  if (e.request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return
+  // The page itself: the newest when there is a connection, so that a new version reaches everybody.
+  if (e.request.mode === 'navigate') return e.respondWith(fetch(e.request).catch(() => caches.match('./', { cacheName: SHELL })))
+  const path = url.pathname.slice(scope.pathname.length)
+  if (/^(character|games|pages|stickers|icons|play|map)\//.test(path)) return e.respondWith(caches.open(ART).then(async (c) => {
+    const kept = await c.match(e.request)
+    const fresh = fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r })
+    if (kept) { fresh.catch(() => undefined); return kept }
+    return fresh
+  }))
+  e.respondWith(caches.match(e.request, { cacheName: SHELL }).then((r) => r || fetch(e.request)))
+})
+// ---------- Notifications ----------
+// Nothing says who it is from or what it is: that stays inside the app.
+const PLACE = { message: 'chat', game: 'game', game_over: 'game' }
+self.addEventListener('push', (e) => {
+  let m = {}; try { m = e.data.json() } catch { /* an empty one still has to be shown */ }
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((pages) => {
+    pages.forEach((p) => p.postMessage({ came: true }))
+    // Apple takes the permission away from an app that is told something and shows nothing, even while it is open.
+    const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent) && !/Chrome|Firefox/.test(navigator.userAgent)
+    if (!apple && pages.some((p) => p.visibilityState === 'visible')) return
+    const beats = String(m.beats ?? '').split(',').map(Number).filter((n) => n > 0).slice(0, 40), rhythm = [80]
+    for (const gap of beats) rhythm.push(Math.max(40, Math.min(2500, gap) - 80), 80)
+    const silent = m.quiet === '1'
+    return self.registration.showNotification('Duvia', { body: 'Yeni mesaj', icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', tag: PLACE[m.kind] ?? 'partner', renotify: !silent, silent, ...(silent ? {} : { vibrate: rhythm }), data: { open: String(m.kind ?? ''), game: String(m.game ?? '') } })
+  }))
+})
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close()
+  const { open = '', game = '' } = e.notification.data ?? {}
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (pages) => {
+    const page = pages.find((p) => new URL(p.url).pathname.startsWith(scope.pathname))
+    if (page) { page.postMessage({ open, game }); return page.focus().catch(() => undefined) }
+    return self.clients.openWindow(`./?open=${encodeURIComponent(open)}&game=${encodeURIComponent(game)}`)
+  }))
+})

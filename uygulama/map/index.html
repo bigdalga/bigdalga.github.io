@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Duvia</title>
+<link rel="stylesheet" href="map.css">
+<style>
+html,body,#map{margin:0;width:100%;height:100%;background:#160925;overflow:hidden;font-family:sans-serif}
+.person{width:52px;height:52px}
+.person b{position:absolute;inset:0;border-radius:50%;background:#2a1245 center/cover;border:3px solid;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.person i{position:absolute;inset:-10px;border-radius:50%;opacity:.45;animation:beat 2.2s ease-out infinite}
+.me b{border-color:#c05cff}.me i{background:#c05cff}
+.partner b{border-color:#f24dff}.partner i{background:#f24dff}
+.old i{display:none}.old b{filter:grayscale(.6);opacity:.85}
+@keyframes beat{0%{transform:scale(.7);opacity:.6}100%{transform:scale(1.25);opacity:0}}
+.pin{width:54px;height:62px;cursor:pointer}
+.pin b{position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50% 50% 50% 8px;background:#3a1660 center/cover;border:3px solid #f24dff;box-shadow:0 0 14px #f24dff88;box-sizing:border-box;color:#ffd9ff;font-size:22px;display:flex;align-items:center;justify-content:center}
+.cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-86%);font-size:44px;line-height:44px;color:#ff4a8d;text-shadow:0 0 14px #f24dff,0 2px 4px #000;pointer-events:none}
+.maplibregl-ctrl-attrib{background:rgba(22,9,37,.75)!important;color:#a98fc6;font-size:10px}
+.maplibregl-ctrl-attrib a{color:#a98fc6!important}
+</style>
+</head>
+<body><div id="map"></div><script>window.DuviaPort={send:function(t){parent.postMessage({duvia:t},location.origin)}}</script><script src="map.js"></script></body>
+</html>
