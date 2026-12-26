@@ -1,7 +1,7 @@
 // The offline shell, and the notifications. Only files of the app itself are kept here: answers of the
 // server never pass through this cache.
-const VERSION = '2dab487241e9', SHELL = 'duvia-shell-' + VERSION, ART = 'duvia-art'
-const FILES = [...["parts/chunk-AOK5GN55.js","parts/chunk-RYEUGCB3.js","parts/chunk-S4MIYVOZ.js","parts/media-HWN4PJQH.js","parts/stickerart-WR5WD4XM.js"], './', 'app.css?v=' + VERSION, 'app.js?v=' + VERSION, 'manifest.webmanifest']
+const VERSION = 'fe63dc9a4688', SHELL = 'duvia-shell-' + VERSION, ART = 'duvia-art'
+const FILES = [...["parts/chunk-5ZBTUPRF.js","parts/chunk-G26WL57C.js","parts/chunk-WU2VC44J.js","parts/media-C4Z2V5IW.js","parts/stickerart-CP6BVR7T.js"], './', 'app.css?v=' + VERSION, 'app.js?v=' + VERSION, 'manifest.webmanifest']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('duvia-shell-') && k !== SHELL).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
 const scope = new URL(self.registration.scope)
@@ -9,8 +9,9 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url)
   if (e.request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return
   const path = url.pathname.slice(scope.pathname.length)
+  if (path.startsWith('music/')) return // asked for in pieces, and never kept
   // Before the page itself: the 3D games and the map are pages too, in a frame, and must also open without a connection.
-  if (/^(character|games|pages|stickers|icons|play|map)\//.test(path)) return e.respondWith(caches.open(ART).then(async (c) => {
+  if (/^(character|games|pages|stickers|icons|play|sounds|map)\//.test(path)) return e.respondWith(caches.open(ART).then(async (c) => {
     const kept = await c.match(e.request)
     const fresh = fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r })
     if (kept) { fresh.catch(() => undefined); return kept }
@@ -23,7 +24,7 @@ self.addEventListener('fetch', (e) => {
 // ---------- Notifications ----------
 // Nothing says who it is from or what it is: that stays inside the app.
 // News of one page does not push those of another away; feelings share one place.
-const PLACE = { message: 'chat', game: 'game', game_over: 'game', moment: 'moment', jar: 'jar', event: 'event', song: 'song', memory: 'memory', journal: 'journal', special: 'special' }
+const PLACE = { message: 'chat', game: 'game', game_over: 'game', moment: 'moment', jar: 'jar', daily: 'daily', capsule: 'capsule', capsule_open: 'capsule_open', event: 'event', song: 'song', memory: 'memory', journal: 'journal', special: 'special' }
 self.addEventListener('push', (e) => {
   let m = {}; try { m = e.data.json() } catch { /* an empty one still has to be shown */ }
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((pages) => {
