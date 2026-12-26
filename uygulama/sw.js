@@ -1,7 +1,7 @@
 // The offline shell, and the notifications. Only files of the app itself are kept here: answers of the
 // server never pass through this cache.
-const VERSION = 'ecbeaf72c22b', SHELL = 'duvia-shell-' + VERSION, ART = 'duvia-art-c231e12501'
-const FILES = [...["parts/chunk-5ZBTUPRF.js","parts/chunk-G26WL57C.js","parts/chunk-WU2VC44J.js","parts/media-C4Z2V5IW.js","parts/stickerart-CP6BVR7T.js"], './', 'app.css?v=' + VERSION, 'app.js?v=' + VERSION, 'manifest.webmanifest']
+const VERSION = '844bb96e34c2', SHELL = 'duvia-shell-' + VERSION, ART = 'duvia-art-5f577aa531'
+const FILES = [...["parts/chunk-O3NB2GLI.js","parts/chunk-QDJLJ5PZ.js","parts/chunk-SJ7UTHTW.js","parts/media-VEH3LIGM.js","parts/stickerart-IRSID5TP.js"], './', 'app.css?v=' + VERSION, 'app.js?v=' + VERSION, 'manifest.webmanifest']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => /^duvia-(shell|art)/.test(k) && k !== SHELL && k !== ART).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
 const scope = new URL(self.registration.scope)
