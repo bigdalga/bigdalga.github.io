@@ -1,12 +1,33 @@
 {
-  "version": "0.0.59",
+  "version": "0.4.0",
   "date": "27 Aralık 2026",
-  "size": "43 MB",
+  "size": "44 MB",
   "notes": [
-    "7 yeni oyun: dart, okçuluk, masa futbolu, domino, pişti, sekizli, tombala",
-    "Masa oyunları 3 boyutlu",
-    "Haftalık kupa ve oynadıkça açılan toplar",
-    "Ana ekran ve sohbet için arka planlar"
+    "Yeni oyun: Disk futbolu",
+    "Karakterleriniz resimden canlanıp oyuna giriyor, kazanan taç takıyor",
+    "Daha çok oyun 3 boyutlu, hepsinin görüntüsü yenilendi",
+    "Kalp Adası ve Mangala telefonu yan çevirerek oynanıyor",
+    "Oyunlarda skor tablosu",
+    "Yeni arka planlar ve mesaj balonu renkleri. Beğendiğin arka planı sevgiline önerebilirsin",
+    "Sevgiline özel titreşim ve uygulama simgesi seçimi",
+    "Yeni sürüm çıkınca uygulama haber veriyor. İki sürüm geride kalırsan oyunlar duraklar"
   ],
-  "older": []
+  "fixed": [
+    "Gönderilen mesajın yanında saat işaretinin takılı kalması",
+    "Mesajın bazen iki kez gitmesi",
+    "Animasyonlar kapalıyken oyunun üst kısmının kapanması"
+  ],
+  "paused": "",
+  "older": [
+    {
+      "version": "0.0.59",
+      "date": "27 Aralık 2026",
+      "notes": [
+        "7 yeni oyun: dart, okçuluk, masa futbolu, domino, pişti, sekizli, tombala",
+        "Masa oyunları 3 boyutlu",
+        "Haftalık kupa ve oynadıkça açılan toplar",
+        "Ana ekran ve sohbet için arka planlar"
+      ]
+    }
+  ]
 }
