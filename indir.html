@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Duvia'yı indir</title>
+<meta name="description" content="Duvia'nın son sürümü: Android için APK, iPhone için internet sürümü.">
+<meta property="og:title" content="Duvia'yı indir">
+<meta property="og:description" content="Yalnızca ikinize ait bir yer. Android ve iPhone için.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+.card{background:linear-gradient(#22103a,#150823);border:1px solid #4a2a68;border-radius:28px;padding:1.4rem;margin:1.2rem 0}
+.card h2{margin:0 0 .2rem;font-size:1.35rem;color:#f6ecff}
+.big{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:1.15rem;color:#0d0416;background:linear-gradient(#dc9bff,#c260ff 46%,#a53ff0);border-radius:999px;padding:1rem;margin:1rem 0 .6rem;box-shadow:0 4px 22px #c05cff55}
+.big.line{background:none;color:#e6b8ff;border:1.5px solid #c05cff;box-shadow:none}
+.small{font-size:.95rem;color:#b9a3cc;margin:.2rem 0}
+ol,ul{padding-left:1.3rem;margin:.6rem 0}
+summary{cursor:pointer;color:#d98bff;padding:.5rem 0}
+#version{color:#f24dff}
+body.iphone #android{order:2}main{display:flex;flex-direction:column}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<img src="/icon.svg" alt="Duvia simgesi: birleşerek kalp oluşturan iki neon mor yol" style="width:120px;height:120px;border-radius:30px">
+<h1>Duvia'yı indir</h1>
+<p>Yalnızca ikinize ait bir yer</p>
+</div>
+<section class="card" id="android">
+<h2>Android <span id="version"></span></h2>
+<p class="small" id="about">Son sürüm</p>
+<a class="big" href="https://github.com/bigdalga/bigdalga.github.io/releases/latest/download/Duvia.apk">APK'yı indir</a>
+<div id="news"></div>
+<h2 style="margin-top:1.2rem;font-size:1.1rem">Nasıl kurulur?</h2>
+<ol>
+<li>Yukarıdaki düğmeyle dosyayı indir ve bildirimden ya da İndirilenler klasöründen aç.</li>
+<li>Telefon izin isterse tarayıcın için "Bu kaynaktan yüklemeye izin ver" seçeneğini aç.</li>
+<li><strong>Yükle</strong> ya da <strong>Güncelle</strong>'ye dokun.</li>
+</ol>
+<p class="small">Duvia zaten yüklüyse eskisinin üstüne kurulur. Uygulamayı silme, bilgilerin yerinde kalır. Android 8 ve üstü gerekir.</p>
+</section>
+<section class="card" id="iphone">
+<h2>iPhone</h2>
+<p class="small">Kurulacak dosya yok, Safari'den açılır ve kendiliğinden güncellenir.</p>
+<a class="big line" href="/uygulama/">Duvia'yı aç</a>
+<ol>
+<li>Bağlantıyı Safari'de aç.</li>
+<li>Paylaş düğmesine dokun, <strong>Ana Ekrana Ekle</strong>'yi seç.</li>
+<li>Duvia'yı ana ekrandaki simgesinden aç. Bildirimler yalnızca böyle çalışır.</li>
+</ol>
+</section>
+<details id="old" hidden style="order:3"><summary>Önceki sürümlerde neler geldi?</summary><div></div></details>
+</main>
+<footer><a href="/">Duvia</a><a href="/gizlilik.html">Gizlilik politikası</a><a href="/kosullar.html">Kullanım koşulları</a></footer>
+<script>
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.body.classList.add('iphone')
+const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e }
+const list = (notes) => { const u = el('ul'); for (const n of notes) u.append(el('li', n)); return u }
+fetch('/surum.json?' + Date.now()).then((r) => r.json()).then((s) => {
+  document.getElementById('version').textContent = s.version
+  document.getElementById('about').textContent = [s.date, s.size].filter(Boolean).join(', ')
+  if (s.notes?.length) document.getElementById('news').append(el('p', 'Bu sürümde:'), list(s.notes))
+  if (s.older?.length) { const o = document.getElementById('old'); o.hidden = false; for (const v of s.older) o.lastElementChild.append(el('p', `${v.version}, ${v.date}`), list(v.notes)) }
+}).catch(() => {})
+</script>
+</body>
+</html>
