@@ -1,6 +1,6 @@
 // The offline shell, and the notifications. Only files of the app itself are kept here: answers of the
 // server never pass through this cache.
-const VERSION = '89efec9dcb0c', SHELL = 'duvia-shell-' + VERSION, ART = 'duvia-art-5fb42520cd'
+const VERSION = 'ef9304e25b1c', SHELL = 'duvia-shell-' + VERSION, ART = 'duvia-art-5fb42520cd'
 const FILES = [...["parts/chunk-EFGII26J.js","parts/chunk-POIXOJXV.js","parts/chunk-S74EMESN.js","parts/media-FKKVEY5A.js","parts/stickerart-ETARYGKQ.js"], './', 'app.css?v=' + VERSION, 'app.js?v=' + VERSION, 'manifest.webmanifest']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => /^duvia-(shell|art)/.test(k) && k !== SHELL && k !== ART).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
