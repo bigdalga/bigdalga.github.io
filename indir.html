@@ -65,8 +65,9 @@ fetch('/surum.json?' + Date.now()).then((r) => r.json()).then((s) => {
   get.href = '/Duvia.apk?' + s.version
   get.download = `Duvia-${s.version}.apk`
   document.getElementById('about').textContent = [s.date, s.size].filter(Boolean).join(', ')
-  if (s.notes?.length) document.getElementById('news').append(el('p', 'Bu sürümde:'), list(s.notes))
-  if (s.older?.length) { const o = document.getElementById('old'); o.hidden = false; for (const v of s.older) o.lastElementChild.append(el('p', `${v.version}, ${v.date}`), list(v.notes)) }
+  if (s.notes?.length) document.getElementById('news').append(el('p', 'Yeni eklenenler:'), list(s.notes))
+  if (s.fixed?.length) document.getElementById('news').append(el('p', 'Düzeltilenler:'), list(s.fixed))
+  if (s.older?.length) { const o = document.getElementById('old'); o.hidden = false; for (const v of s.older) o.lastElementChild.append(el('p', `${v.version}, ${v.date}`), list([...v.notes, ...(v.fixed ?? [])])) }
 }).catch(() => {})
 </script>
 </body>
