@@ -32,7 +32,7 @@ body.iphone #android{order:2}main{display:flex;flex-direction:column}
 <section class="card" id="android">
 <h2>Android <span id="version"></span></h2>
 <p class="small" id="about">Son sürüm</p>
-<a class="big" href="https://github.com/bigdalga/bigdalga.github.io/releases/latest/download/Duvia.apk">APK'yı indir</a>
+<a class="big" id="get" href="/Duvia.apk" download="Duvia.apk">APK'yı indir</a>
 <div id="news"></div>
 <h2 style="margin-top:1.2rem;font-size:1.1rem">Nasıl kurulur?</h2>
 <ol>
@@ -61,6 +61,9 @@ const el = (tag, text) => { const e = document.createElement(tag); if (text) e.t
 const list = (notes) => { const u = el('ul'); for (const n of notes) u.append(el('li', n)); return u }
 fetch('/surum.json?' + Date.now()).then((r) => r.json()).then((s) => {
   document.getElementById('version').textContent = s.version
+  const get = document.getElementById('get')
+  get.href = '/Duvia.apk?' + s.version
+  get.download = `Duvia-${s.version}.apk`
   document.getElementById('about').textContent = [s.date, s.size].filter(Boolean).join(', ')
   if (s.notes?.length) document.getElementById('news').append(el('p', 'Bu sürümde:'), list(s.notes))
   if (s.older?.length) { const o = document.getElementById('old'); o.hidden = false; for (const v of s.older) o.lastElementChild.append(el('p', `${v.version}, ${v.date}`), list(v.notes)) }
