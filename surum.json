@@ -1,24 +1,44 @@
 {
-  "version": "0.4.0",
-  "date": "27 Aralık 2026",
-  "size": "44 MB",
+  "version": "0.5.0",
+  "date": "2 Ocak 2027",
+  "size": "49 MB",
   "notes": [
-    "Yeni oyun: Disk futbolu",
-    "Karakterleriniz resimden canlanıp oyuna giriyor, kazanan taç takıyor",
-    "Daha çok oyun 3 boyutlu, hepsinin görüntüsü yenilendi",
-    "Kalp Adası ve Mangala telefonu yan çevirerek oynanıyor",
-    "Oyunlarda skor tablosu",
-    "Yeni arka planlar ve mesaj balonu renkleri. Beğendiğin arka planı sevgiline önerebilirsin",
-    "Sevgiline özel titreşim ve uygulama simgesi seçimi",
-    "Yeni sürüm çıkınca uygulama haber veriyor. İki sürüm geride kalırsan oyunlar duraklar"
+    "Zombi Gecesi: tek başına ya da birlikte, dalga dalga gelen zombilere direnin",
+    "Tek kişilik 3 yeni oyun: Top Yağmuru, Kule ve Neon Koşu. Rekorunu kır",
+    "Kişisel seviye tek kişilik oyunla yükselir, bazı görünümleri açar. Giydiklerin açık kaldı",
+    "77 yeni kıyafet, gözlük, takı, yüz boyası ve saç; vücut tipi ve boy seçimi",
+    "Oyunlar kategorilere ayrıldı; resmine ya da onunkine dokununca profil sayfası açılıyor",
+    "Haritaya bakarken sevgilinin yeri birkaç saniyede bir yenileniyor",
+    "İlişki durumunuz ve kendiliğinden yükselen ilişki seviyeniz, ödülleriyle",
+    "Golf, bowling ve penaltı sırayla; Kalp Adası'nda düğmeleri kendin yerleştir",
+    "İstek kutusu ve Sorun bildir; gizlilik politikası ve koşullar yenilendi"
   ],
   "fixed": [
-    "Gönderilen mesajın yanında saat işaretinin takılı kalması",
-    "Mesajın bazen iki kez gitmesi",
-    "Animasyonlar kapalıyken oyunun üst kısmının kapanması"
+    "3 boyutlu oyunlarda başı gövdesinden ayrı duran ve ters yürüyen karakterler",
+    "Bowling ve golf hataları, sayılmayan hızlı kalp atışları, kayan Amiral battı sayfası",
+    "Kalp Adası'nda takılma, takılan oyunlar, silinmeyen mesaj işareti"
   ],
-  "paused": "",
+  "paused": "0.0.59",
   "older": [
+    {
+      "version": "0.4.0",
+      "date": "27 Aralık 2026",
+      "notes": [
+        "Yeni oyun: Disk futbolu",
+        "Karakterleriniz resimden canlanıp oyuna giriyor, kazanan taç takıyor",
+        "Daha çok oyun 3 boyutlu, hepsinin görüntüsü yenilendi",
+        "Kalp Adası ve Mangala telefonu yan çevirerek oynanıyor",
+        "Oyunlarda skor tablosu",
+        "Yeni arka planlar ve mesaj balonu renkleri. Beğendiğin arka planı sevgiline önerebilirsin",
+        "Sevgiline özel titreşim ve uygulama simgesi seçimi",
+        "Yeni sürüm çıkınca uygulama haber veriyor. İki sürüm geride kalırsan oyunlar duraklar"
+      ],
+      "fixed": [
+        "Gönderilen mesajın yanında saat işaretinin takılı kalması",
+        "Mesajın bazen iki kez gitmesi",
+        "Animasyonlar kapalıyken oyunun üst kısmının kapanması"
+      ]
+    },
     {
       "version": "0.0.59",
       "date": "27 Aralık 2026",
