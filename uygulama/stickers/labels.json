@@ -94,5 +94,49 @@
   {
     "file": "s24",
     "label": "Neredesin?"
+  },
+  {
+    "file": "s25",
+    "label": "Oynayalım mı?"
+  },
+  {
+    "file": "s26",
+    "label": "Kazandım!"
+  },
+  {
+    "file": "s27",
+    "label": "Film gecesi"
+  },
+  {
+    "file": "s28",
+    "label": "Sarıl bana"
+  },
+  {
+    "file": "s29",
+    "label": "İyi ki varsın"
+  },
+  {
+    "file": "s30",
+    "label": "Yemek yedin mi?"
+  },
+  {
+    "file": "s31",
+    "label": "Ateşimsin",
+    "level": 2
+  },
+  {
+    "file": "s32",
+    "label": "Eş ruhum",
+    "level": 5
+  },
+  {
+    "file": "s33",
+    "label": "Evrenimsin",
+    "level": 9
+  },
+  {
+    "file": "s34",
+    "label": "Bir ömür seninle",
+    "level": 10
   }
 ]
